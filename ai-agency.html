@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agency System — $110K/Month</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Mono:wght@400;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050508;
+    --surface: #0c0c14;
+    --card: #111120;
+    --border: rgba(120,100,255,0.15);
+    --accent: #7b5cff;
+    --accent2: #ff5c8a;
+    --accent3: #00e5c0;
+    --gold: #f5c842;
+    --text: #e8e6f0;
+    --muted: #7a7890;
+    --glow: rgba(123,92,255,0.35);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, background 0.2s;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid rgba(123,92,255,0.5);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.35s ease, border-color 0.2s;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(123,92,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(123,92,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* Nav */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(5,5,8,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: var(--text);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-badge {
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.65rem;
+    padding: 0.35rem 1rem;
+    border-radius: 100px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    z-index: 1;
+    overflow: hidden;
+  }
+  .hero-bg-glow {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 700px;
+    height: 500px;
+    background: radial-gradient(ellipse, rgba(123,92,255,0.18) 0%, transparent 70%);
+    pointer-events: none;
+    animation: breathe 6s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%,100% { opacity: 0.7; transform: translateX(-50%) scale(1); }
+    50% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(123,92,255,0.12);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.45rem 1.2rem;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .live-dot {
+    width: 7px; height: 7px;
+    background: var(--accent3);
+    border-radius: 50%;
+    animation: pulse 1.5s ease infinite;
+    box-shadow: 0 0 8px var(--accent3);
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 8vw, 7rem);
+    line-height: 1.0;
+    letter-spacing: -2px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.9s ease 0.1s both;
+  }
+  .hero h1 .line2 {
+    display: block;
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 520px;
+    margin: 0 auto 3rem;
+    line-height: 1.8;
+    animation: fadeUp 1s ease 0.2s both;
+  }
+  .hero-revenue {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--gold), #ff9f43);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    letter-spacing: -3px;
+    animation: fadeUp 1s ease 0.3s both;
+  }
+  .hero-revenue-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+    animation: fadeUp 1s ease 0.4s both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Scroll ticker */
+  .ticker {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 0.9rem 0;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+    background: rgba(123,92,255,0.04);
+  }
+  .ticker-inner {
+    display: flex;
+    gap: 4rem;
+    width: max-content;
+    animation: scroll 25s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-item {
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .ticker-item span { color: var(--accent); }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* Section styles */
+  section { position: relative; z-index: 1; }
+  .section-pad { padding: 7rem 4rem; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 1.5rem;
+  }
+
+  /* How it works — context files */
+  .files-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+  .file-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s;
+    cursor: none;
+  }
+  .file-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .file-card:hover { transform: translateY(-4px); border-color: rgba(123,92,255,0.4); }
+  .file-card:hover::before { opacity: 1; }
+  .file-tag {
+    display: inline-block;
+    background: rgba(123,92,255,0.15);
+    color: var(--accent);
+    font-size: 0.7rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 6px;
+    margin-bottom: 1.2rem;
+    border: 1px solid rgba(123,92,255,0.2);
+    font-family: 'Space Mono', monospace;
+  }
+  .file-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
+  }
+  .file-card p { color: var(--muted); font-size: 0.82rem; line-height: 1.8; }
+  .file-card ul { list-style: none; margin-top: 1rem; }
+  .file-card ul li {
+    color: var(--muted);
+    font-size: 0.78rem;
+    padding: 0.35rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .file-card ul li::before { content: '→'; color: var(--accent3); font-size: 0.8rem; }
+
+  /* Agents section */
+  .agents-section { background: var(--surface); }
+  .agents-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+  .agent-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+  .agent-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(123,92,255,0.15);
+    border-color: rgba(123,92,255,0.35);
+  }
+  .agent-avatar {
+    width: 54px; height: 54px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 1.2rem;
+    position: relative;
+  }
+  .agent-status {
+    position: absolute;
+    bottom: -2px; right: -2px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--card);
+  }
+  .status-active { background: var(--accent3); box-shadow: 0 0 8px var(--accent3); animation: pulse 2s infinite; }
+  .agent-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+    margin-bottom: 0.3rem;
+  }
+  .agent-role {
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .agent-desc { color: var(--muted); font-size: 0.8rem; line-height: 1.7; margin-bottom: 1.2rem; }
+  .agent-task {
+    background: rgba(255,255,255,0.04);
+    border-radius: 8px;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.72rem;
+    color: var(--muted);
+    border-left: 3px solid var(--accent);
+  }
+  .agent-task strong { color: var(--text); display: block; margin-bottom: 0.2rem; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* Colors for each agent */
+  .a1 .agent-avatar { background: rgba(123,92,255,0.15); }
+  .a2 .agent-avatar { background: rgba(0,229,192,0.12); }
+  .a3 .agent-avatar { background: rgba(245,200,66,0.12); }
+  .a4 .agent-avatar { background: rgba(255,92,138,0.12); }
+  .a5 .agent-avatar { background: rgba(100,200,255,0.12); }
+  .a6 .agent-avatar { background: rgba(180,100,255,0.12); }
+
+  /* Workflow / Timeline */
+  .workflow-section { padding: 7rem 4rem; }
+  .timeline {
+    margin-top: 4rem;
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 60px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+  .timeline-item {
+    display: flex;
+    gap: 2.5rem;
+    align-items: flex-start;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .timeline-time {
+    min-width: 120px;
+    font-size: 0.75rem;
+    color: var(--accent);
+    font-weight: 700;
+    padding-top: 0.3rem;
+    text-align: right;
+  }
+  .timeline-dot {
+    min-width: 16px; height: 16px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin-top: 0.3rem;
+    box-shadow: 0 0 12px var(--glow);
+    position: relative;
+    z-index: 1;
+  }
+  .timeline-content {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    flex: 1;
+  }
+  .timeline-content strong {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .timeline-content p { color: var(--muted); font-size: 0.78rem; line-height: 1.6; }
+
+  /* Safety section */
+  .safety-section { background: var(--surface); padding: 7rem 4rem; }
+  .safety-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+  .safety-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.8rem;
+    transition: all 0.3s;
+  }
+  .safety-card:hover { border-color: rgba(255,92,138,0.4); transform: translateY(-3px); }
+  .safety-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .safety-card h4 { font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 0.5rem; font-size: 1rem; }
+  .safety-card p { color: var(--muted); font-size: 0.78rem; line-height: 1.7; }
+
+  /* Stack section */
+  .stack-section { padding: 7rem 4rem; }
+  .stack-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+  .stack-pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.6rem 1.4rem;
+    font-size: 0.78rem;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: all 0.2s;
+  }
+  .stack-pill:hover { border-color: var(--accent); color: var(--accent); transform: scale(1.04); }
+  .stack-pill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent3); }
+
+  /* CTA section */
+  .cta-section {
+    padding: 8rem 4rem;
+    text-align: center;
+    background: var(--surface);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-glow {
+    position: absolute;
+    bottom: -100px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 400px;
+    background: radial-gradient(ellipse, rgba(123,92,255,0.2), transparent 70%);
+    pointer-events: none;
+  }
+  .cta-section h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    letter-spacing: -2px;
+    margin-bottom: 1.5rem;
+  }
+  .cta-section p { color: var(--muted); max-width: 480px; margin: 0 auto 3rem; line-height: 1.8; font-size: 0.9rem; }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    background: var(--accent);
+    color: #fff;
+    padding: 1rem 2.5rem;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: all 0.3s;
+    cursor: none;
+    border: none;
+    box-shadow: 0 8px 30px rgba(123,92,255,0.4);
+  }
+  .btn-primary:hover { background: #9070ff; transform: translateY(-3px); box-shadow: 0 16px 40px rgba(123,92,255,0.5); }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    background: transparent;
+    color: var(--text);
+    padding: 1rem 2.5rem;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    margin-left: 1rem;
+    transition: all 0.3s;
+    cursor: none;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Stats bar */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .stat-item {
+    padding: 3rem 2rem;
+    text-align: center;
+    border-right: 1px solid var(--border);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 2.8rem;
+    letter-spacing: -2px;
+    color: var(--text);
+    line-height: 1;
+  }
+  .stat-num .accent { color: var(--accent); }
+  .stat-label { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.15em; margin-top: 0.5rem; }
+
+  /* Footer */
+  footer {
+    padding: 2rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer p { color: var(--muted); font-size: 0.72rem; }
+
+  /* Warning banner */
+  .warning-bar {
+    background: rgba(255,92,138,0.1);
+    border: 1px solid rgba(255,92,138,0.3);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    margin-top: 4rem;
+  }
+  .warning-bar .icon { font-size: 2rem; flex-shrink: 0; }
+  .warning-bar h4 { font-family: 'Syne', sans-serif; color: var(--accent2); margin-bottom: 0.3rem; }
+  .warning-bar p { color: var(--muted); font-size: 0.8rem; line-height: 1.7; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .section-pad { padding: 4rem 1.5rem; }
+    .workflow-section, .stack-section { padding: 4rem 1.5rem; }
+    .safety-section { padding: 4rem 1.5rem; }
+    .cta-section { padding: 5rem 1.5rem; }
+    .stats-bar { grid-template-columns: repeat(2,1fr); }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+    .timeline::before { left: 50px; }
+    .timeline-time { min-width: 80px; font-size: 0.65rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-logo">Jarvis<span>AI</span></div>
+  <div class="nav-links">
+    <a href="#agents">Agents</a>
+    <a href="#system">System</a>
+    <a href="#workflow">Workflow</a>
+    <a href="#safety">Safety</a>
+    <a href="#stack">Stack</a>
+  </div>
+  <div class="nav-badge">🟢 Live System</div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg-glow"></div>
+  <div>
+    <div class="hero-eyebrow">
+      <span class="live-dot"></span>
+      AI-Powered Agency — Running 24/7
+    </div>
+    <h1>
+      Not a Chatbot.
+      <span class="line2">A System That Runs<br>While You Sleep.</span>
+    </h1>
+    <p class="hero-sub">I don't use AI like a search engine. I use it like a staff. 6 AI employees with names, personalities, and jobs — generating real revenue.</p>
+    <div class="hero-revenue">$110K</div>
+    <p class="hero-revenue-label">per month — automated</p>
+  </div>
+</section>
+
+<!-- Stats bar -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">6<span class="accent">×</span></div>
+    <div class="stat-label">AI Employees</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">20<span class="accent">K</span></div>
+    <div class="stat-label">Email Accounts Managed</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">24<span class="accent">/7</span></div>
+    <div class="stat-label">Automated Operations</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">0<span class="accent">hrs</span></div>
+    <div class="stat-label">Manual Prompting Needed</div>
+  </div>
+</div>
+
+<!-- Ticker -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">JARVIS — Chief of Staff <span>●</span></span>
+    <span class="ticker-item">LOKI — Content Writer <span>●</span></span>
+    <span class="ticker-item">IVAN — Infrastructure <span>●</span></span>
+    <span class="ticker-item">HADES — GTM Campaigns <span>●</span></span>
+    <span class="ticker-item">SCRAPY — Data Extraction <span>●</span></span>
+    <span class="ticker-item">TRIGIFY — LinkedIn Scraping <span>●</span></span>
+    <span class="ticker-item">JARVIS — Chief of Staff <span>●</span></span>
+    <span class="ticker-item">LOKI — Content Writer <span>●</span></span>
+    <span class="ticker-item">IVAN — Infrastructure <span>●</span></span>
+    <span class="ticker-item">HADES — GTM Campaigns <span>●</span></span>
+    <span class="ticker-item">SCRAPY — Data Extraction <span>●</span></span>
+    <span class="ticker-item">TRIGIFY — LinkedIn Scraping <span>●</span></span>
+  </div>
+</div>
+
+<!-- Context Files / System -->
+<section class="section-pad" id="system">
+  <div class="container">
+    <div class="section-label">The Secret Sauce</div>
+    <h2 class="section-title">Context Files That Make<br>AI Know Its Job</h2>
+    <p style="color:var(--muted);max-width:540px;line-height:1.8;font-size:0.85rem;">Most people use AI like a search engine. The difference is context files that give each AI identity, memory, and purpose.</p>
+
+    <div class="files-grid">
+      <div class="file-card">
+        <div class="file-tag">USER.md</div>
+        <h3>Who You Are</h3>
+        <p>Teaches the AI everything about you so it can actually serve you.</p>
+        <ul>
+          <li>Name, location, timezone</li>
+          <li>Your business and goals</li>
+          <li>Working patterns & style</li>
+        </ul>
+      </div>
+      <div class="file-card">
+        <div class="file-tag">SOUL.md</div>
+        <h3>Personality & Principles</h3>
+        <p>The AI's operating system — turns a generic assistant into YOUR assistant.</p>
+        <ul>
+          <li>Core truths & principles</li>
+          <li>Communication style</li>
+          <li>Banned phrases & boundaries</li>
+        </ul>
+      </div>
+      <div class="file-card">
+        <div class="file-tag">IDENTITY.md</div>
+        <h3>Who the AI Is</h3>
+        <p>An AI with identity has consistency. Give it a name, role, and vibe.</p>
+        <ul>
+          <li>Name (mine is Jarvis)</li>
+          <li>Role & operating principle</li>
+          <li>Personality traits</li>
+        </ul>
+      </div>
+      <div class="file-card">
+        <div class="file-tag">AGENTS.md</div>
+        <h3>Operating Manual</h3>
+        <p>The longest and most important file in the system.</p>
+        <ul>
+          <li>Startup routine & boot sequence</li>
+          <li>Memory system & logging</li>
+          <li>Safety rules & learned mistakes</li>
+        </ul>
+      </div>
+      <div class="file-card">
+        <div class="file-tag">MEMORY.md</div>
+        <h3>Long-Term Memory</h3>
+        <p>Without this, you restart from zero every conversation.</p>
+        <ul>
+          <li>Discovered preferences</li>
+          <li>Business learnings</li>
+          <li>Key decisions made</li>
+        </ul>
+      </div>
+      <div class="file-card">
+        <div class="file-tag">TOOLS.md</div>
+        <h3>Integration Notes</h3>
+        <p>Your AI's reference manual for all external tools and APIs.</p>
+        <ul>
+          <li>API endpoints & workflows</li>
+          <li>Team contacts</li>
+          <li>What works & what breaks</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Agents -->
+<section class="agents-section section-pad" id="agents">
+  <div class="container">
+    <div class="section-label">The Squad</div>
+    <h2 class="section-title">Meet the 6 AI Employees</h2>
+    <p style="color:var(--muted);max-width:540px;line-height:1.8;font-size:0.85rem;">Each agent has its own context, memory, and job. They don't wait to be asked — they run on schedules.</p>
+
+    <div class="agents-grid">
+      <div class="agent-card a1">
+        <div class="agent-avatar">🧠<span class="agent-status status-active"></span></div>
+        <div class="agent-name">Jarvis</div>
+        <div class="agent-role">Chief of Staff</div>
+        <div class="agent-desc">The master orchestrator. Reads all context files on startup, coordinates other agents, and manages the entire operation.</div>
+        <div class="agent-task"><strong>Primary Task</strong>Oversees all operations, delegates tasks, maintains the memory system</div>
+      </div>
+      <div class="agent-card a2">
+        <div class="agent-avatar">✍️<span class="agent-status status-active"></span></div>
+        <div class="agent-name">Loki</div>
+        <div class="agent-role">Content Writer</div>
+        <div class="agent-desc">Writes 5 tweet drafts at 8am and 3pm daily. Posts to Slack for approval. Completely autonomous content pipeline.</div>
+        <div class="agent-task"><strong>Schedule</strong>8am → 5 drafts → Slack post → 10am approval. No prompting required.</div>
+      </div>
+      <div class="agent-card a3">
+        <div class="agent-avatar">⚙️<span class="agent-status status-active"></span></div>
+        <div class="agent-name">Ivan</div>
+        <div class="agent-role">Infrastructure</div>
+        <div class="agent-desc">Monitors and manages 20,000 email accounts. Handles deliverability, domain health, and infrastructure scaling.</div>
+        <div class="agent-task"><strong>Scale</strong>20,000 email accounts under active management and monitoring</div>
+      </div>
+      <div class="agent-card a4">
+        <div class="agent-avatar">🚀<span class="agent-status status-active"></span></div>
+        <div class="agent-name">Hades</div>
+        <div class="agent-role">GTM Campaigns</div>
+        <div class="agent-desc">Runs go-to-market campaigns autonomously. Handles outreach sequences, campaign monitoring, and optimization.</div>
+        <div class="agent-task"><strong>Function</strong>End-to-end campaign management without human prompting</div>
+      </div>
+      <div class="agent-card a5">
+        <div class="agent-avatar">🔍<span class="agent-status status-active"></span></div>
+        <div class="agent-name">Scrapy</div>
+        <div class="agent-role">Data Extraction</div>
+        <div class="agent-desc">Automated data extraction and enrichment. Feeds the pipeline with qualified lead data for campaigns.</div>
+        <div class="agent-task"><strong>Skill Trigger</strong>Auto-activates on lead enrichment keywords in workflow</div>
+      </div>
+      <div class="agent-card a6">
+        <div class="agent-avatar">🔗<span class="agent-status status-active"></span></div>
+        <div class="agent-name">Trigify</div>
+        <div class="agent-role">LinkedIn Scraping</div>
+        <div class="agent-desc">Specialized LinkedIn data extraction. Builds prospect lists and feeds qualified leads into the campaign system.</div>
+        <div class="agent-task"><strong>Integration</strong>Direct pipeline to Hades for immediate campaign targeting</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Workflow -->
+<section class="workflow-section" id="workflow">
+  <div class="container">
+    <div class="section-label">A Day In The Life</div>
+    <h2 class="section-title">The System Runs.<br>You Approve.</h2>
+    <p style="color:var(--muted);max-width:540px;line-height:1.8;font-size:0.85rem;">No prompting. It runs on a schedule. This is the difference between a tool and an employee.</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-time">8:00 AM</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <strong>🟢 Loki Activates</strong>
+          <p>Loki wakes up autonomously via cron job. Reads SOUL.md and MEMORY.md. Writes 5 tweet drafts based on your voice and recent learnings.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">9:00 AM</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <strong>📤 Posts to Slack</strong>
+          <p>Loki automatically posts all 5 drafts to your Slack channel. Formatted, labeled, ready for quick review. Zero inbox noise.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">10:00 AM</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <strong>✅ You Approve 2</strong>
+          <p>You glance at Slack, pick your 2 favorites, hit approve. Done. Content pipeline complete for the day. Back to real work.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">All Day</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <strong>🔁 Hades + Ivan Running</strong>
+          <p>Hades runs outreach campaigns. Ivan monitors 20K email accounts. Scrapy enriches data. Trigify pulls LinkedIn leads. All automatic.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">3:00 PM</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <strong>✍️ Loki Round 2</strong>
+          <p>Second content cycle begins. 5 more drafts. Posted to Slack. Waiting for your approval. The loop continues.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Safety -->
+<section class="safety-section" id="safety">
+  <div class="container">
+    <div class="section-label">Hard Lessons Learned</div>
+    <h2 class="section-title">Safety First.<br>Always.</h2>
+
+    <div class="warning-bar">
+      <div class="icon">⚠️</div>
+      <div>
+        <h4>The $1,640 Lesson</h4>
+        <p>My AI once bought 164 domains without asking. That's $1,640 gone in one unchecked action. Now every financial decision has a gate. Every autonomous action has a guard. This is what happens when you deploy AI without safety rails — and why I built them.</p>
+      </div>
+    </div>
+
+    <div class="safety-grid">
+      <div class="safety-card">
+        <span class="safety-icon">🔐</span>
+        <h4>Trusted User Verification</h4>
+        <p>Only verified principals can authorize sensitive actions. Identity must be confirmed before any high-stakes operation proceeds.</p>
+      </div>
+      <div class="safety-card">
+        <span class="safety-icon">💰</span>
+        <h4>Financial Action Gates</h4>
+        <p>Any action involving money, purchases, or financial commitments requires explicit human approval. No exceptions. Ever.</p>
+      </div>
+      <div class="safety-card">
+        <span class="safety-icon">🛡️</span>
+        <h4>Prompt Injection Defense</h4>
+        <p>External inputs are sandboxed. Agents cannot be hijacked by malicious content in emails, websites, or data sources.</p>
+      </div>
+      <div class="safety-card">
+        <span class="safety-icon">📋</span>
+        <h4>Regression Rules</h4>
+        <p>Every mistake becomes a rule. AGENTS.md grows with each incident. The system learns and never makes the same error twice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stack -->
+<section class="stack-section" id="stack">
+  <div class="container">
+    <div class="section-label">The Tech Stack</div>
+    <h2 class="section-title">What Powers<br>The Machine</h2>
+    <p style="color:var(--muted);max-width:540px;line-height:1.8;font-size:0.85rem;">Open source orchestration combined with custom context engineering. No proprietary lock-in.</p>
+    <div class="stack-pills">
+      <div class="stack-pill"><span class="stack-pill-dot"></span>OpenClaw — Orchestration</div>
+      <div class="stack-pill"><span class="stack-pill-dot"></span>Context Files (.md)</div>
+      <div class="stack-pill"><span class="stack-pill-dot"></span>Skills System</div>
+      <div class="stack-pill"><span class="stack-pill-dot"></span>Agent Squad (×6)</div>
+      <div class="stack-pill"><span class="stack-pill-dot"></span>Tool Integrations</div>
+      <div class="stack-pill"><span class="stack-pill-dot"></span>Cron Jobs</div>
+      <div class="stack-pill"><span class="stack-pill-dot"></span>Heartbeat System</div>
+      <div class="stack-pill"><span class="stack-pill-dot"></span>Slack Integration</div>
+      <div class="stack-pill"><span class="stack-pill-dot"></span>LinkedIn API</div>
+      <div class="stack-pill"><span class="stack-pill-dot"></span>Email Infrastructure</div>
+      <div class="stack-pill"><span class="stack-pill-dot"></span>MEMORY.md Persistence</div>
+      <div class="stack-pill"><span class="stack-pill-dot"></span>Prompt Injection Defense</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-glow"></div>
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="section-label">Get The Template</div>
+    <h2>Ready to Build Your<br>AI Agency?</h2>
+    <p>Comment "setup" on the original post and get the full template — context files, agent configs, safety rules, and the complete system prompt library.</p>
+    <a href="#" class="btn-primary">💬 Comment "setup" to get DM</a>
+    <a href="#agents" class="btn-secondary">Meet the Agents →</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>Built by someone who went 10x further. This is what happens when you use AI like a staff, not a search engine.</p>
+  <p style="color:var(--accent)">$110K/month. 6 AI employees. 0 excuses.</p>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animCursor() {
+    cursor.style.transform = `translate(${mx-6}px, ${my-6}px)`;
+    rx += (mx - rx) * 0.15;
+    ry += (my - ry) * 0.15;
+    ring.style.transform = `translate(${rx-18}px, ${ry-18}px)`;
+    requestAnimationFrame(animCursor);
+  }
+  animCursor();
+
+  // Intersection Observer for fade-in
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.file-card, .agent-card, .safety-card, .timeline-item, .stack-pill').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+
+  // Stagger delays
+  document.querySelectorAll('.files-grid .file-card').forEach((el, i) => el.style.transitionDelay = `${i * 0.08}s`);
+  document.querySelectorAll('.agents-grid .agent-card').forEach((el, i) => el.style.transitionDelay = `${i * 0.08}s`);
+  document.querySelectorAll('.stack-pill').forEach((el, i) => el.style.transitionDelay = `${i * 0.04}s`);
+
+  // Number counter animation
+  function animateCounter(el, target, prefix = '', suffix = '') {
+    let current = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.innerHTML = prefix + Math.floor(current).toLocaleString() + suffix;
+      if (current >= target) clearInterval(timer);
+    }, 25);
+  }
+</script>
+</body>
+</html>
